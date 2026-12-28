@@ -1,0 +1,788 @@
+import Jam.ArmsRegions
+import Jam.Upper
+/-! # Unequal arms: zones, layouts and their certificates. Written by programs/arms/upper.py. -/
+set_option maxRecDepth 100000
+namespace Jam
+
+def zone2_0 : Zone := ([[-1, -1, 1], [-1, 1, -2, 1], [1, -1, 2, -1], [1, 1, 1, -1]],
+  [(0, [-1, 0, -1, 1], [-1, 1, -1, 1]), (2, [0, 1, -1, 1], [0, 1])])
+theorem bad2_0 : Refuted' [[zone2_0.1], badClause aP aQ aB zone2_0.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffff, .ofNat 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffe0000000000fffffffffe, .negSucc 0xfffffffffefffffffffefffffffffe]],
+  [[.negSucc 0xfffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff0000000000ffffffffff], [.negSucc 0x100000000000000000001], [.ofNat 0xfffffffffdfffffffffffffffffffe], [.negSucc 0xffffffffff00000000010000000000], [.negSucc 0x10000000000], [.negSucc 0xffffffffff0000000000], [.negSucc 0x100000000000000000000], [.ofNat 0x100000000020000000001, .ofNat 0xffffffffffffffffffff, .ofNat 0x100000000000000000001, .negSucc 0x100000000000000000000], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0x100000000000000000001, .ofNat 0xfffffffffeffffffffffffffffffff], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0x100000000000000000001, .ofNat 0xfffffffffeffffffffffffffffffff], [.ofNat 0x100000000000000000001, .negSucc 0x100000000000000000000, .ofNat 0x100000000000000000001, .ofNat 0x1fffffffffeffffffffffffffffffff]]],
+  [
+  0x1000100020000000000010004000100020001000100010004000000000001000400010002000200010002000400000000000100040001000100010003000000000001000400010002000100010002000400000000000100040001000200020001000200040000000000010002000100010001000300000001000100000001,
+  0x100010007000100050001000400020004000000010001000100000001000100010000000300010001000100020000000000010004000100020001000100020004000000000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_0_0 : Refuted' (freeClauses aP aQ aB [[zone2_0.1]] zone2_0.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffff, .ofNat 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffe0000000000fffffffffe, .negSucc 0xfffffffffefffffffffefffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffff0000000000], [.negSucc 0xffffffffff000000000200000000010000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff0000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0xffffffffff000000000100000000010000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffff000000000200000000000000000001], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff0000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0xffffffffff000000000100000000000000000001], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffdffffffffff], [.negSucc 0xffffffffff000000000200000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffeffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x7000100050000000100010007000100040001000000010004000100080001000300000001000100010001000400010007000100060002000400000001000100030001000400010007000100060001000400000001000100000001000100010002000000020001000400010002000000010001000900010003000100000001,
+  0x400010007000200060002000400000001000100000001000400010009000100060001000400000001000100000001000200010004000100030001000400000003000100040001000800010007000100040000000100010000000100010001000600010004000100030001000500000002000100040001000a000100080001,
+  0x100010004000100050001000300000001000100000001000100010002000000030001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_0_1 : Refuted' (freeClauses aP aQ aB [[zone2_0.1]] zone2_0.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffff, .ofNat 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffe0000000000fffffffffe, .negSucc 0xfffffffffefffffffffefffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xffffffffffffffffffffffffffffff0000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff000000000200000000000000000001]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffff0000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xffffffffffffffffffff000000000100000000000000000000], [.negSucc 0xffffffffffffffffffff000000000100000000000000000001]],
+  [[.ofNat 0x100000000000000000000ffffffffff0000000000], [.negSucc 0x100000000000000000000ffffffffff0000000001], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff000000000200000000000000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0x100000000000000000000ffffffffff0000000001], [.ofNat 0xfffffffffffffffffffe000000000100000000000000000000], [.negSucc 0xffffffffffffffffffff000000000100000000000000000001]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]]],
+  [
+  0x6000200050000000100010003000100040001000900010007000100060001000500000001000100000001000100010002000000000001000200010002000000000001000400010002000000000001000600010002000000000001000300010008000100070001000400000009000100010001000800010002000100000001,
+  0x6000100040002000300020005000000030001000400010002000000010001000000010001000100040001000300010004000000020001000400010008000100070001000400000001000100090001000500010000000100040001000800010006000100050002000500000001000100010001000400010009000100070001,
+  0x10001000400010008000100050001000400000001000100000001000100010005000100030001000200010005000000030001000400010007000100060001000400000001000100000001000400010006000100030000000100010000000100020001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_0_2 : Refuted' (freeClauses aP aQ aB [[zone2_0.1]] zone2_0.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffff, .ofNat 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffe0000000000fffffffffe, .negSucc 0xfffffffffefffffffffefffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffff0000000000], [.negSucc 0xffffffffff000000000200000000010000000001], [.ofNat 0x1000000000000000000000000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffff000000000200000000000000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffff000000000200000000000000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff0000000001ffffffffff0000000000], [.negSucc 0xffffffffff0000000001ffffffffff0000000001], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffff0000000000], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000001]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffdffffffffff], [.negSucc 0xffffffffff000000000200000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xffffffffff0000000000fffffffffdffffffffff], [.negSucc 0xffffffffff0000000001ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]],
+  [[.ofNat 0xffffffffff0000000000fffffffffeffffffffff], [.negSucc 0xffffffffff0000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x8000100070001000400000000000100060001000a00010008000100070002000500000000000100030001000a00010008000100040000000700010001000100000001000100010005000100030001000200010005000000020001000400010009000100070001000600010005000000010001000800010003000100000001,
+  0x500010008000100070001000400000000000100010001000200000000000100040001000a000100080001000400000007000100050001000100010000000100040001000800010005000100040000000100010001000100040001000700010006000200040000000100010000000100050001000200000000000100040001,
+  0x1000100040001000500010003000000010001000000010005000100090001000700020006000300050000000000010004000100070002000600020004000000000001000100010008000100030000000000010006000100080001000700010004000000000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_0_3 : Refuted' (freeClauses aP aQ aB [[zone2_0.1]] zone2_0.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffff, .ofNat 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffe0000000000fffffffffe, .negSucc 0xfffffffffefffffffffefffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffff0000000000], [.negSucc 0xffffffffff000000000100000000000000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff000000000200000000000000000001]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffff0000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xffffffffffffffffffff0000000001ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff0000000001ffffffffff0000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0xffffffffff0000000000ffffffffff0000000001], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff000000000200000000000000000001]],
+  [[.ofNat 0xffffffffff0000000000ffffffffff0000000000], [.negSucc 0x100000000000000000000ffffffffff0000000001], [.ofNat 0xfffffffffffffffffffe0000000001ffffffffff0000000000], [.negSucc 0xffffffffffffffffffff0000000001ffffffffff0000000001]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffdffffffffff], [.negSucc 0xffffffffff0000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff0000000000ffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xfffffffffeffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000000]]],
+  [
+  0x8000200050000000600010000000100010001000a00010008000100070001000500000000000100040001000800010007000100040000000200010005000100010001000000010004000100080001000600010005000200050000000100010002000100040001000600010005000100040000000100010003000100000001,
+  0x400010007000100030000000000010001000100060001000300000000000100060001000a00010008000100070001000500000000000100010001000b00010009000100080001000500000000000100060001000b00010009000100080001000500000000000100020001000200000000000100050001000b000100090002,
+  0x100010004000100070001000300000001000100000001000500010002000000000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_0 : ZoneOK zone2_0 :=
+  ⟨by decide +kernel, bad2_0, four free2_0_0 free2_0_1 free2_0_2 free2_0_3⟩
+
+def zone2_1 : Zone := ([[-1, 0, -1, 1], [0, -1, 2, -1], [0, 1, 1, -1], [1, 2, -1]],
+  [(0, [-1, -1, 1], [0, 0, 1]), (2, [0, 0, 1], [0, 1])])
+theorem bad2_1 : Refuted' [[zone2_1.1], badClause aP aQ aB zone2_1.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .negSucc 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffdfffffffffe]],
+  [[.negSucc 0xfffffffffeffffffffff], [.negSucc 0x100000000000000000000], [.negSucc 0xffffffffff00000000010000000001], [.negSucc 0x10000000000], [.negSucc 0x100000000000000000000], [.negSucc 0x10000000000], [.negSucc 0xffffffffff00000000000000000000], [.negSucc 0x100000000000000000000], [.ofNat 0x100000000020000000001, .ofNat 0xffffffffffffffffffff, .ofNat 0xffffffffff00000000010000000000, .negSucc 0xffffffffff0000000000ffffffffff], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0xffffffffff00000000010000000000, .ofNat 0xffffffffff0000000000], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0xffffffffff00000000010000000000, .ofNat 0xffffffffff0000000000], [.ofNat 0x100000000000000000001, .negSucc 0x100000000000000000000, .ofNat 0xffffffffff00000000010000000000, .ofNat 0x10000000000ffffffffff0000000000]]],
+  [
+  0x4000000000001000100010002000000000001000300010001000100030000000000010003000100020001000100020004000000000001000300010001000100030000000000010003000100010002000300000000000100030001000200010001000200040000000000010002000100010001000300000001000100000001,
+  0x1000100060001000500010004000200040000000100010001000000010001000100000003000100060001000400020003000000000001000300010002000100010002],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_1_0 : Refuted' (freeClauses aP aQ aB [[zone2_1.1]] zone2_1.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .negSucc 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffe00000000000000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffe00000000010000000000], [.negSucc 0xffffffffffffffffffff00000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000010000000000], [.negSucc 0xffffffffffffffffffff00000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdfffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffeffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffe0000000000ffffffffff], [.negSucc 0xfffffffffffffffffffe00000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x7000100050000000700010004000100010001000000010004000100080001000300000001000100010001000400010007000100060002000400000001000100030001000400010006000100030000000100010000000100010001000200000002000100040001000700010003000000010001000900010003000100000001,
+  0x1000100000001000500010002000000000001000400010007000100060002000400000000000100010001000800010006000100040000000000010006000100080001000700010004000000000001000500010007000100030000000000010001000100090001000700010004000000000001000400010009000100080001,
+  0x10001000400010005000100030000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_1_1 : Refuted' (freeClauses aP aQ aB [[zone2_1.1]] zone2_1.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .negSucc 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0x10000000000fffffffffe00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffe00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000010000000001], [.ofNat 0xffffffffffffffffffffffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]],
+  [[.ofNat 0x10000000000ffffffffff00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000000000000001], [.ofNat 0xfffffffffffffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffdfffffffffeffffffffff], [.negSucc 0x10000000000ffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdfffffffffeffffffffff], [.negSucc 0x10000000000ffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0x10000000000fffffffffdffffffffffffffffffff], [.negSucc 0x10000000000fffffffffe00000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0x10000000000fffffffffe00000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]]],
+  [
+  0x7000100060002000500000001000100030001000400010008000100060001000400000001000100000001000100010002000000000001000200010002000000000001000400010002000000000001000600010002000000000001000300010008000100070001000400000009000100010001000800010002000100000001,
+  0x100040001000600010003000000010001000000010002000100020000000000010004000100020000000000010005000100070001000300000000000100030001000800010007000100040000000900010001000100050001000000010004000100070001000500020004000000010001000100010004000100080001,
+  0x1000100040001000700010005000100040000000100010000000100010001000400010002000100040000000300010004000100070001000600010004000000010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_1_2 : Refuted' (freeClauses aP aQ aB [[zone2_1.1]] zone2_1.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .negSucc 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffe00000000000000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0x100000000000000000000fffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0x10000000000000000000000000000000000000000], [.negSucc 0x10000000000000000000000000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdfffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x1000100000001000500010002000000000001000400010007000100030000000000010001000100020000000000010003000100090001000300000007000100010001000000010001000100040001000200010004000000020001000400010008000100070001000600010005000000010001000800010003000100000001,
+  0x1000100000001000100010003000100020001000400000003000100040001000600010003000000010001000000010004000100020000000100010002000100040001000800010003000000010001000700010000000100040001000700010005000100040000000100010001000100040001000700010006000200040000,
+  0x10001000400010005000100030000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_1_3 : Refuted' (freeClauses aP aQ aB [[zone2_1.1]] zone2_1.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .negSucc 0xfffffffffe0000000000ffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffe00000000000000000000], [.negSucc 0xffffffffffffffffffff00000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffe00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000010000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0xffffffffffffffffffff00000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xffffffffffffffffffff00000000000000000000], [.negSucc 0x10000000000ffffffffff00000000000000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdfffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdfffffffffeffffffffff], [.negSucc 0x10000000000ffffffffff00000000000000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff0000000000ffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0xfffffffffffffffffffe00000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffdffffffffffffffffffff], [.negSucc 0x10000000000fffffffffe00000000000000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000000]]],
+  [
+  0x9000100080001000700020005000000060001000500010001000100000001000200010002000000000001000400010002000000000001000100010006000100030000000000010005000100080001000600010004000000050001000100010002000100040001000600010005000100040000000100010002000100000001,
+  0x1000100040001000700010005000100040000000100010000000100020001000200000000000100040001000200000000000100010001000600010003000000000001000600010009000100080001000700010005000000000001000500010009000100070001000400000000000100010001000200000000000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_1 : ZoneOK zone2_1 :=
+  ⟨by decide +kernel, bad2_1, four free2_1_0 free2_1_1 free2_1_2 free2_1_3⟩
+
+def zone2_2 : Zone := ([[-1, 1, 1], [0, -1, 1, -1], [0, 0, -1, 1], [1, 0, -1]],
+  [(0, [-1, -2, 0, 1], []), (0, [0, -1, 0, 1], [0, 0, 1])])
+theorem bad2_2 : Refuted' [[zone2_2.1], badClause aP aQ aB zone2_2.2] :=
+  ⟨[], [
+  [[.ofNat 0x10000000000ffffffffff, .negSucc 0xffffffffff0000000000ffffffffff, .ofNat 0xffffffffff00000000000000000000, .negSucc 0xfffffffffffffffffffe]],
+  [[.negSucc 0xfffffffffffffffffffdffffffffff], [.negSucc 0x0], [.negSucc 0x20000000001], [.negSucc 0x100000000010000000000], [.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x100000000000000000000], [.negSucc 0x10000000000], [.negSucc 0x10000000000], [.ofNat 0x100000000020000000001, .ofNat 0xffffffffffffffffffff, .ofNat 0x100000000000000000000, .negSucc 0xffffffffffffffffffff], [.ofNat 0x20000000001, .ofNat 0xfffffffffeffffffffff, .ofNat 0x1000000000100000000000000000000, .negSucc 0xffffffffffffffffffff], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0x100000000000000000000, .ofNat 0xffffffffff00000000000000000000], [.ofNat 0x10000000001, .negSucc 0x10000000000, .ofNat 0x1000000000100000000000000000000, .ofNat 0xffffffffff00000000000000000000]]],
+  [
+  0x1000100030000000000010004000100010001000300000000000100030001000200010001000100040000000000010003000300020002000100010004000000000001000100010002000000000001000400020001000200030000000000010001000000000001000300040002000300010001000400000001000100000001,
+  0x10001000700010004000100030000000100010001000000030001000600010005000100040001000400000003000100010001000200000000000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_2_0 : Refuted' (freeClauses aP aQ aB [[zone2_2.1]] zone2_2.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0x10000000000ffffffffff, .negSucc 0xffffffffff0000000000ffffffffff, .ofNat 0xffffffffff00000000000000000000, .negSucc 0xfffffffffffffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000100000000030000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000020000000000], [.negSucc 0xffffffffff000000000000000000030000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000020000000000], [.negSucc 0xffffffffff000000000000000000020000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]]],
+  [
+  0x7000100040000000000010001000100090003000700010006000300050000000000010003000100080001000700010006000100050000000600010001000100000001000400010008000400060001000500040005000000010001000200010004000100070002000600020005000100050000000100010002000100000001,
+  0x1000100040001000200000001000100000001000500010009000100030000000000010004000100080001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_2_1 : Refuted' (freeClauses aP aQ aB [[zone2_2.1]] zone2_2.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0x10000000000ffffffffff, .negSucc 0xffffffffff0000000000ffffffffff, .ofNat 0xffffffffff00000000000000000000, .negSucc 0xfffffffffffffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xffffffffffffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0x10000000000000000000000000000000000000000ffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0x10000000000000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xffffffffffffffffffffffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]]],
+  [
+  0x100040001000800020005000200040000000100010000000100020001000900010006000100040000000000010004000100090001000700010006000100050000000000010005000100080001000700010006000100050000000000010003000100080001000700010004000000060001000100010002000100000001,
+  0x10001000400010005000100030000000100010000000100050001000900010006000100040000000000010004000100090001000700010006000100050000000000010001000100090001000600010004000000000001000300010008000100070001000400000006000100010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_2_2 : Refuted' (freeClauses aP aQ aB [[zone2_2.1]] zone2_2.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0x10000000000ffffffffff, .negSucc 0xffffffffff0000000000ffffffffff, .ofNat 0xffffffffff00000000000000000000, .negSucc 0xfffffffffffffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000100000000030000000001], [.ofNat 0x100000000000000000000ffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000100000000010000000000], [.negSucc 0xffffffffff000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0x100000000000000000000fffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]]],
+  [
+  0x2000000070001000100010000000100040001000800030006000100050003000500000001000100000001000200010008000100030000000000010004000100080001000700010004000000000001000500010008000100070001000600010005000000000001000300010002000000070001000100010003000100000001,
+  0x100010004000100070002000600010005000100050000000100010000000100050001000800010003000000000001000400010008000100070001000400000000000100010001000900020007000100060002000500000000000100030001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_2_3 : Refuted' (freeClauses aP aQ aB [[zone2_2.1]] zone2_2.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0x10000000000ffffffffff, .negSucc 0xffffffffff0000000000ffffffffff, .ofNat 0xffffffffff00000000000000000000, .negSucc 0xfffffffffffffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000000000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0x1000000000000000000000000000000ffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]]],
+  [
+  0x100020001000200000000000100040001000200000000000100010001000200000000000100030001000800020007000100040000000900010001000100000001000400010008000400060001000500030005000000010001000200010004000100070004000600030005000100050000000100010002000100000001,
+  0x1000100040001000500010003000000010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_2 : ZoneOK zone2_2 :=
+  ⟨by decide +kernel, bad2_2, four free2_2_0 free2_2_1 free2_2_2 free2_2_3⟩
+
+def zone2_3 : Zone := ([[-1, 0, 1, -1], [-1, 1], [0, -1, -1, 2], [1, 2, 0, -1]],
+  [(0, [], [0, 0, 0, 1]), (2, [0, 0, 0, 1], [0, 1, 1, -1])])
+theorem bad2_3 : Refuted' [[zone2_3.1], badClause aP aQ aB zone2_3.2] :=
+  ⟨[], [
+  [[.negSucc 0xffffffffff00000000000000000000, .ofNat 0xffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0x1000000000100000000010000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x10000000000ffffffffff0000000000, .negSucc 0x10000000000fffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x2fffffffffeffffffffff0000000000]]],
+  [
+  0x2000100010001000400000000000100010000000000010002000100010001000300000000000100030001000200010001000100040000000000010002000100010001000300000000000100030001000200010001000100040000000000010003000100020001000100010004000000000001000100000001000100000001,
+  0x10001000600020005000100040003000400000001000100060001000400010003000000010001000600010004000100030000000300010005000100040001000300000000000100030001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_3_0 : Refuted' (freeClauses aP aQ aB [[zone2_3.1]] zone2_3.2 (newAt 0)) :=
+  ⟨[], [
+  [[.negSucc 0xffffffffff00000000000000000000, .ofNat 0xffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xfffffffffeffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x10006000100090001000300000000000100050001000200000000000100010001000a000100030000000000010004000100090001000800010007000200050000000700010004000100010001000000010004000100060001000300000001000100020001000400010005000100030000000100010003000100000001,
+  0x1000100040001000200000001000100000001000500010002000000000001000400010008000100030000000000010001000100080001000700010006000200050000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_3_1 : Refuted' (freeClauses aP aQ aB [[zone2_3.1]] zone2_3.2 (newAt 1)) :=
+  ⟨[], [
+  [[.negSucc 0xffffffffff00000000000000000000, .ofNat 0xffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0x10000000000fffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]]],
+  [
+  0x5000100040000000100010003000100040001000200000001000100000001000400010007000100060001000500010005000000010001000000010002000100020000000000010004000100070001000600010004000000000001000100010002000000000001000300010002000000060001000100010002000100000001,
+  0x100010004000100060001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_3_2 : Refuted' (freeClauses aP aQ aB [[zone2_3.1]] zone2_3.2 (newAt 2)) :=
+  ⟨[], [
+  [[.negSucc 0xffffffffff00000000000000000000, .ofNat 0xffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0x100000000000000000000fffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x400010009000100030000000700010000000100050001000a000100030000000000010003000100090001000800010007000200050000000800010001000100030001000000010004000100070001000600020005000200050000000100010002000100040001000600010005000100040000000100010002000100000001,
+  0x1000100070001000300000000000100030001000800010003000000070001000100010000000100040001000800010007000100060002000500000001000100000001000600010009000100030000000000010001000100020000000000010005000100020000000000010006000100090001000800010004000000000001,
+  0x100010004000100020000000100010000000100010001000200000000000100050001000900010003000000000001000400010002000000000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_3_3 : Refuted' (freeClauses aP aQ aB [[zone2_3.1]] zone2_3.2 (newAt 3)) :=
+  ⟨[], [
+  [[.negSucc 0xffffffffff00000000000000000000, .ofNat 0xffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xfffffffffeffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x1000100040001000600010005000100040000000100010003000100040001000200000001000100000001000400010002000000010001000200010004000100020000000100010002000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_3 : ZoneOK zone2_3 :=
+  ⟨by decide +kernel, bad2_3, four free2_3_0 free2_3_1 free2_3_2 free2_3_3⟩
+
+def zone2_4 : Zone := ([[-1, -1, 0, 1], [-1, 1], [-1, 1, 1, -2], [1, -1, -1, 2], [1, 2, 0, -1]],
+  [(0, [], [0, 0, 0, 1]), (2, [0, 0, 0, 1], [0, 1, 1, -1])])
+theorem bad2_4 : Refuted' [[zone2_4.1], badClause aP aQ aB zone2_4.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffffffffffffeffffffffff, .ofNat 0xffffffffff, .negSucc 0x1fffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000001, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0x1000000000100000000010000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x10000000000ffffffffff0000000000, .negSucc 0x10000000000fffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x2fffffffffeffffffffff0000000000]]],
+  [
+  0x100020001000100010003000000000001000100000000000100030001000200010001000100040000000000010002000100010001000300000000000100030001000200010001000100040000000000010002000100010001000300000000000100020001000100010003000000000001000100000001000100000001,
+  0x10001000600010005000100040003000400000001000100040001000200000001000100040001000200000003000100060001000500010004000100040000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_4_0 : Refuted' (freeClauses aP aQ aB [[zone2_4.1]] zone2_4.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffffffffffffeffffffffff, .ofNat 0xffffffffff, .negSucc 0x1fffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000001, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xfffffffffeffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x60001000a0001000300000000000100040001000200000000000100050001000b00010003000000000001000300010009000100080001000700020005000000070001000100010004000100000001000400010006000100030000000100010002000100040001000700010005000100040000000100010003000100000001,
+  0x100010001000200000000000100050001000a00010003000000000001000400010002000000000001000100010009000100080001000700010005000000000001000300010009000100080002000700020005000000060001000100010000000100040001000800010007000100060002000500000001000100000001,
+  0x10001000400010002000000010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_4_1 : Refuted' (freeClauses aP aQ aB [[zone2_4.1]] zone2_4.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffffffffffffeffffffffff, .ofNat 0xffffffffff, .negSucc 0x1fffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000001, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0x10000000000fffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]]],
+  [
+  0x5000100050000000100010003000100040001000200000001000100000001000400010006000100050001000400000001000100000001000200010002000000000001000400010008000100070001000600010005000000000001000100010002000000000001000300010002000000060001000100010002000100000001,
+  0x10001000400010007000100060001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_4_2 : Refuted' (freeClauses aP aQ aB [[zone2_4.1]] zone2_4.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffffffffffffeffffffffff, .ofNat 0xffffffffff, .negSucc 0x1fffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000001, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0x100000000000000000000fffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x9000100030000000700010000000100050001000b00010003000000000001000300010009000100080001000700020005000000080001000100010003000100000001000400010007000100060002000500020005000000010001000200010004000100070001000600010005000100050000000100010002000100000001,
+  0x10001000200010004000100080001000300000001000100070001000000010004000100080001000700010006000200050000000100010000000100060001000a0001000300000000000100010001000200000000000100050001000200000000000100060001000a00010009000100080001000500000000000100040001,
+  0x1000100040001000200000001000100000001000100010002000000000001000100010006000100030000000300010004000100020000000100010000000100040001000900010007000100040000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_4_3 : Refuted' (freeClauses aP aQ aB [[zone2_4.1]] zone2_4.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffffffffffffeffffffffff, .ofNat 0xffffffffff, .negSucc 0x1fffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000001, .negSucc 0xfffffffffffffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xfffffffffeffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x100010004000100070001000600010005000100050000000100010003000100040001000200000001000100000001000400010002000000010001000200010004000100020000000100010002000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_4 : ZoneOK zone2_4 :=
+  ⟨by decide +kernel, bad2_4, four free2_4_0 free2_4_1 free2_4_2 free2_4_3⟩
+
+def zone2_5 : Zone := ([[-2, -2, -1, 1], [0, -1, 1], [1, 3, 1, -1]],
+  [(0, [0, -1, 0, 1], [0, 1, 1]), (2, [0, 1], [])])
+theorem bad2_5 : Refuted' [[zone2_5.1], badClause aP aQ aB zone2_5.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffdfffffffffe, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffefffffffffcfffffffffe]],
+  [[.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x100000000010000000000], [.negSucc 0x10000000000], [.negSucc 0x0], [.negSucc 0x10000000000], [.negSucc 0x0], [.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffcffffffffff, .ofNat 0x10000000000ffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .negSucc 0xfffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffefffffffffdffffffffff, .ofNat 0xffffffffffffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffdffffffffff, .ofNat 0xffffffffffffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x1000000000100000000010000000000]]],
+  [
+  0x2000100010002000400000000000100030002000200010001000300040000000000010001000000000001000300010001000100030000000000010001000000000001000300010001000100030000000000010003000200020001000100020004000000000001000300020002000100010003000400000001000100000001,
+  0x1000600010004000200030000000000010004000100020000000000010004000100020000000300010000000100040002000300000000000100030002],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_5_0 : Refuted' (freeClauses aP aQ aB [[zone2_5.1]] zone2_5.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffdfffffffffe, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffefffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]]],
+  [
+  0x3000100040001000700010005000200040000000100010000000100040001000200000001000100010001000400010008000100060002000400000001000100030001000400010002000000010001000000010001000100040001000300000002000100040001000700010003000000010001000300010007000100000001,
+  0x10001000400010002000000010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_5_1 : Refuted' (freeClauses aP aQ aB [[zone2_5.1]] zone2_5.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffdfffffffffe, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffefffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0x10000000000fffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]]],
+  [
+  0x1000100090001000700020004000000000001000500010009000100080001000700010005000000000001000200010002000000000001000400010009000100070002000400000005000100000001000500010008000200070001000600030005000000000001000300010002000000090001000100010002000100000001,
+  0x5000100080001000600010004000000000001000400010008000100070001000600010005000000000001000100010002000000000001000300010008000100060002000400000005000100010001000000010004000100070001000500010004000000010001000000010002000100080001000600010004000000000001,
+  0x1000100040001000200000001000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_5_2 : Refuted' (freeClauses aP aQ aB [[zone2_5.1]] zone2_5.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffdfffffffffe, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffefffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]]],
+  [
+  0x7000100010001000000010004000100070001000600010005000100050000000100010001000100040001000800010006000200040000000100010003000100040001000200000001000100000001000100010004000200030001000200010005000000020001000400010002000000010001000300010006000100000001,
+  0x1000100040001000200000001000100000001000200010002000000000001000400010008000100060002000400000000000100010001000700010003000000000001000600010009000100070002000400000000000100050001000200000000000100010001000900010003000000000001000400010002000000030001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_5_3 : Refuted' (freeClauses aP aQ aB [[zone2_5.1]] zone2_5.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffdfffffffffe, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffefffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffeffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]]],
+  [
+  0x4000100020002000400000003000100040001000800010006000100040000000100010000000100040001000200000001000100020001000400010008000100060002000400000001000100050001000000010004000100070001000500020004000000010001000200010004000100020000000100010009000100000001,
+  0x100010004000100070001000600010005000100050000000100010000000100010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_5 : ZoneOK zone2_5 :=
+  ⟨by decide +kernel, bad2_5, four free2_5_0 free2_5_1 free2_5_2 free2_5_3⟩
+
+def zone2_6 : Zone := ([[-1, -1, -1, 1], [-1, -1, 1], [1, 1, 1, -1], [1, 2, 1, -1]],
+  [(0, [-1, -1, -1, 1], [0, 1, 1]), (0, [0, 0, 0, 1], [0, 1, 1])])
+theorem bad2_6 : Refuted' [[zone2_6.1], badClause aP aQ aB zone2_6.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff, .negSucc 0xfffffffffefffffffffefffffffffe, .negSucc 0xfffffffffefffffffffdfffffffffe]],
+  [[.negSucc 0xfffffffffefffffffffeffffffffff], [.negSucc 0x100000000010000000000], [.negSucc 0x100000000010000000001], [.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.negSucc 0x100000000010000000000], [.negSucc 0x0], [.negSucc 0x0], [.ofNat 0x200000000020000000001, .negSucc 0x0, .ofNat 0x0, .ofNat 0x0], [.ofNat 0x100000000020000000001, .negSucc 0x10000000000, .ofNat 0x1000000000000000000000000000000, .ofNat 0x0], [.ofNat 0x200000000010000000001, .negSucc 0x100000000000000000000, .ofNat 0x0, .ofNat 0x1000000000000000000000000000000], [.ofNat 0x100000000010000000001, .negSucc 0x100000000010000000000, .ofNat 0x1000000000000000000000000000000, .ofNat 0x1000000000000000000000000000000]]],
+  [
+  0x1000000000001000100000000000100010000000000010004000200020001000100020004000000000001000400020002000100010003000400000000000100010000000000010004000200020001000100020004000000000001000400020002000100010002000400000000000100010001000200000001000100000001,
+  0x100010007000200050001000400020004000000030001000100020006000100050001000400000001000100070001000400010003000000010001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_6_0 : Refuted' (freeClauses aP aQ aB [[zone2_6.1]] zone2_6.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff, .negSucc 0xfffffffffefffffffffefffffffffe, .negSucc 0xfffffffffefffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0xffffffffff000000000200000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0xffffffffff000000000200000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000100000000010000000000], [.negSucc 0xffffffffff000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]]],
+  [
+  0x1000100030001000400010002000000010001000000010004000100080001000300000001000100010001000400010006000100030000000100010003000100040001000200000001000100000001000100010002000000020001000400010009000100070001000600010005000000010001000700010003000100000001,
+  0x10001000400010005000100030000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_6_1 : Refuted' (freeClauses aP aQ aB [[zone2_6.1]] zone2_6.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff, .negSucc 0xfffffffffefffffffffefffffffffe, .negSucc 0xfffffffffefffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0x10000000000000000000000000000000000000000], [.negSucc 0x10000000000000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0x10000000000000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0x10000000000000000000100000000000000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]]],
+  [
+  0x60001000a000100070001000400000000000100050001000a0001000800010007000100050000000000010001000100070001000300000000000100040001000a0001000700020004000000090001000500010001000100000001000400010002000000010001000200010004000100020000000100010006000100000001,
+  0x10001000400010002000000010001000000010005000100090001000600010004000000000001000400010009000100070001000600010005000000000001000100010009000100070001000600010005000000000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_6_2 : Refuted' (freeClauses aP aQ aB [[zone2_6.1]] zone2_6.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff, .negSucc 0xfffffffffefffffffffefffffffffe, .negSucc 0xfffffffffefffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0xffffffffff000000000200000000020000000001], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0xffffffffff000000000200000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0xffffffffff000000000200000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000200000000000000000000], [.negSucc 0xffffffffff000000000200000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff0000000000fffffffffeffffffffff], [.negSucc 0xffffffffff0000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]]],
+  [
+  0x1000100030001000400010002000000010001000000010004000100080001000600010004000000010001000100010004000100060001000300000001000100030001000400010002000000010001000000010001000100020000000200010004000100090001000600010004000000010001000700010003000100000001,
+  0x10001000400010005000100030000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_6_3 : Refuted' (freeClauses aP aQ aB [[zone2_6.1]] zone2_6.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff, .negSucc 0xfffffffffefffffffffefffffffffe, .negSucc 0xfffffffffefffffffffdfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0xffffffffff000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000000000000000], [.negSucc 0x10000000000000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0xffffffffff000000000100000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000100000000000000000000], [.negSucc 0x10000000000000000000100000000000000000001], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xfffffffffeffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]]],
+  [
+  0x8000100070001000500000000000100050001000a00010007000100040000000000010001000100070001000300000000000100040001000a00010007000200040000000900010005000100010001000000010004000100070001000300000001000100020001000400010005000100030000000100010002000100000001,
+  0x1000100040001000200000001000100000001000500010009000100070001000600010005000000000001000400010009000100060001000400000000000100010001000900010007000100060001000500000000000100060001000a0001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_6 : ZoneOK zone2_6 :=
+  ⟨by decide +kernel, bad2_6, four free2_6_0 free2_6_1 free2_6_2 free2_6_3⟩
+
+def zone2_7 : Zone := ([[-1, 1, 1, -1], [0, -1, -1, 2], [0, -1], [1, -1, -1, 1], [1, 2]],
+  [(0, [], [0, 0, 0, 1]), (2, [0, 0, 0, 1], [0, 1, 1, -1])])
+theorem bad2_7 : Refuted' [[zone2_7.1], badClause aP aQ aB zone2_7.2] :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xffffffffff, .ofNat 0xfffffffffeffffffffff0000000001, .ofNat 0x20000000001]],
+  [[.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0xfffffffffefffffffffeffffffffff], [.negSucc 0x0], [.negSucc 0x1000000000000000000000000000000], [.ofNat 0x1000000000100000000010000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x1000000000100000000000000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000000], [.ofNat 0x10000000000ffffffffff0000000000, .negSucc 0x10000000000fffffffffeffffffffff, .negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0x2fffffffffeffffffffff0000000000]]],
+  [
+  0x4000000030001000400010002000000000001000200010001000100030000000000010001000000000001000100010002000000000001000200010001000100030000000000010001000100020000000000010002000100010001000300000000000100020001000100010003000000000001000100000001000100000001,
+  0x1000100060002000500020004000300040000000100010006000100050001000400010004000000010001000600010005000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_7_0 : Refuted' (freeClauses aP aQ aB [[zone2_7.1]] zone2_7.2 (newAt 0)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xffffffffff, .ofNat 0xfffffffffeffffffffff0000000001, .ofNat 0x20000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xfffffffffeffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x1000100000001000500010009000100030000000000010004000100020000000000010001000100060001000300000000000100030001000700010006000200040000000600010001000100000002000400020009000100030000000100010002000100040001000700010005000100040000000100010003000100000001,
+  0x100010004000100020000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_7_1 : Refuted' (freeClauses aP aQ aB [[zone2_7.1]] zone2_7.2 (newAt 1)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xffffffffff, .ofNat 0xfffffffffeffffffffff0000000001, .ofNat 0x20000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0x10000000000fffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]]],
+  [
+  0x1000100040001000500010003000000010001000300010004000100020000000100010000000100040001000600010005000100040000000100010000000100020001000200000000000100040001000600010003000000000001000100010002000000000001000300010002000000060001000100010002000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_7_2 : Refuted' (freeClauses aP aQ aB [[zone2_7.1]] zone2_7.2 (newAt 2)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xffffffffff, .ofNat 0xfffffffffeffffffffff0000000001, .ofNat 0x20000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000010000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0x100000000000000000000fffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001fffffffffeffffffffff0000000000]]],
+  [
+  0x100010005000100030000000300010004000100020000000100010000000100040001000800010006000100040000000100010002000200040002000a000100030000000100010007000100000001000400010006000100050002000400000001000100020001000400010005000100030000000100010002000100000001,
+  0x1000100040001000200000001000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_7_3 : Refuted' (freeClauses aP aQ aB [[zone2_7.1]] zone2_7.2 (newAt 3)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffeffffffffff0000000000, .ofNat 0x1fffffffffeffffffffff0000000000, .negSucc 0xffffffffff, .ofNat 0xfffffffffeffffffffff0000000001, .ofNat 0x20000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000001000000000000000000000000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffdffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffe0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xfffffffffeffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x10001000400010005000100030000000100010003000100040001000200000001000100000001000400010002000000010001000200010004000100020000000100010002000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_7 : ZoneOK zone2_7 :=
+  ⟨by decide +kernel, bad2_7, four free2_7_0 free2_7_1 free2_7_2 free2_7_3⟩
+
+def zone2_8 : Zone := ([[-1, 2, 0, -1], [0, -1, 1], [0, 1, 0, -1], [1, -1, -1, 2]],
+  [(0, [0, -1, 0, 1], [0, 1, 1]), (2, [0, 1], [])])
+theorem bad2_8 : Refuted' [[zone2_8.1], badClause aP aQ aB zone2_8.2] :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffffffffffffe0000000000, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000001]],
+  [[.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x100000000010000000000], [.negSucc 0x10000000000], [.negSucc 0x0], [.negSucc 0x10000000000], [.negSucc 0x0], [.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffcffffffffff, .ofNat 0x10000000000ffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .negSucc 0xfffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffefffffffffdffffffffff, .ofNat 0xffffffffffffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffdffffffffff, .ofNat 0xffffffffffffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x100000000010000000000], [.negSucc 0xfffffffffefffffffffeffffffffff, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0xfffffffffeffffffffff0000000000, .ofNat 0x1000000000100000000010000000000]]],
+  [
+  0x2000200010002000400000000000200040001000200010003000000000001000100000000000200040001000200010001000200040000000000010001000000000002000400010002000100010002000400000000000100040001000200020001000200040000000000020004000100020001000300000001000100000001,
+  0x100010005000100040001000300000002000100050001000400010003000000020001000500010004000100030000000200010005000100040001000300000000000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_8_0 : Refuted' (freeClauses aP aQ aB [[zone2_8.1]] zone2_8.2 (newAt 0)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffffffffffffe0000000000, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffffffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff00000000000000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]]],
+  [
+  0x3000000030001000400010002000000010001000000010004000100060001000300000001000100020001000400010007000100030000000100010003000100000002000400020008000100060003000500020005000000010001000200020004000200080001000600030005000400050000000100010006000100000001,
+  0x1000200010002000000000001000500010002000000000001000100010002000000000001000300010007000100060001000400000007000100010001000000010001000100050001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_8_1 : Refuted' (freeClauses aP aQ aB [[zone2_8.1]] zone2_8.2 (newAt 1)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffffffffffffe0000000000, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0x10000000000fffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000010000000000]],
+  [[.ofNat 0x10000000000fffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xffffffffffffffffffff00000000000000000000ffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]]],
+  [
+  0x5000100040000000100010000000200040002000800010006000100050002000500000001000100000001000200010007000100060001000400000000000100040001000200000000000200030002000500040009000100070003000500000000000100030001000800010003000000060001000100010002000100000001,
+  0x10001000400010002000000010001000300010004000100060001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_8_2 : Refuted' (freeClauses aP aQ aB [[zone2_8.1]] zone2_8.2 (newAt 2)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffffffffffffe0000000000, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0x100000000000000000000fffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000fffffffffeffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000000000000100000000000000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000ffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000001000000000000000000000000000000]]],
+  [
+  0x1000100000002000400020009000100070003000600040005000000010001000200020004000200090001000700030006000200050000000100010002000100000002000400020008000100060003000500020005000000010001000200020004000200080001000600030005000400050000000100010006000100000001,
+  0x2000100020000000000010001000100060001000300000000000100040001000800010003000000010001000200010004000100070001000300000001000100070001000000010005000100020000000000010004000100020000000000010001000100080001000700010004000000000001000300010002000000030001,
+  0x1000100040001000200000001000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_8_3 : Refuted' (freeClauses aP aQ aB [[zone2_8.1]] zone2_8.2 (newAt 3)) :=
+  ⟨[], [
+  [[.negSucc 0xfffffffffffffffffffe0000000000, .ofNat 0xffffffffff0000000000, .negSucc 0xfffffffffffffffffffeffffffffff, .ofNat 0x1fffffffffeffffffffff0000000001]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffefffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000000000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffdffffffffff], [.negSucc 0x10000000000ffffffffffffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffeffffffffff0000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffefffffffffeffffffffff], [.negSucc 0x10000000000fffffffffeffffffffff0000000000], [.ofNat 0xffffffffffffffffffff0000000000ffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]]],
+  [
+  0x1000100040001000200000001000100030001000400010006000100050001000400000001000100000001000400010007000100030000000100010002000200040002000800010006000100040000000100010002000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_8 : ZoneOK zone2_8 :=
+  ⟨by decide +kernel, bad2_8, four free2_8_0 free2_8_1 free2_8_2 free2_8_3⟩
+
+def zone2_9 : Zone := ([[-1, 0, -1, 1], [0, -2, 1], [0, 1, 1, -1], [1, 3, 0, -1]],
+  [(0, [-1, -2, 0, 1], [0, 0, 1]), (2, [0, -1, 0, 1], [0, 1])])
+theorem bad2_9 : Refuted' [[zone2_9.1], badClause aP aQ aB zone2_9.2] :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .ofNat 0xfffffffffe0000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffcfffffffffe]],
+  [[.negSucc 0xfffffffffffffffffffdffffffffff], [.negSucc 0x100000000000000000000], [.negSucc 0x20000000001], [.negSucc 0x10000000000], [.negSucc 0xffffffffffffffffffff0000000000], [.negSucc 0x10000000000], [.negSucc 0x10000000000], [.negSucc 0x100000000000000000000], [.ofNat 0x100000000020000000001, .ofNat 0xffffffffffffffffffff, .ofNat 0xffffffffff00000000010000000000, .negSucc 0xffffffffff0000000000ffffffffff], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0xffffffffff00000000010000000000, .ofNat 0xffffffffff0000000000], [.ofNat 0x100000000010000000001, .negSucc 0x0, .ofNat 0xffffffffff00000000010000000000, .ofNat 0xffffffffff0000000000], [.ofNat 0x100000000000000000001, .negSucc 0x100000000000000000000, .ofNat 0xffffffffff00000000010000000000, .ofNat 0x10000000000ffffffffff0000000000]]],
+  [
+  0x100030001000100010003000000000001000300010001000100030000000000010003000100020001000100020004000000000001000300010001000100030000000000010003000200010002000300000000000100030002000200010001000200040000000000010002000100010001000300000001000100000001,
+  0x100010006000200050001000400020004000000010001000100000001000100010000000300010006000100040002000300000000000100030002000200010001000200040000],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_9_0 : Refuted' (freeClauses aP aQ aB [[zone2_9.1]] zone2_9.2 (newAt 0)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .ofNat 0xfffffffffe0000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000100000000030000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000020000000000], [.negSucc 0xffffffffff000000000000000000030000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000020000000000], [.negSucc 0xffffffffff000000000000000000020000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xfffffffffffffffffffeffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000001ffffffffff], [.negSucc 0xfffffffffeffffffffff00000000020000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x5000000070001000400010001000100000001000400010008000100030000000100010001000100040001000800010007000100060002000500000001000100030001000400010006000100030000000100010000000100010001000200000002000100040001000700010003000000010001000900010003000100000001,
+  0x2000000000001000400010008000100070001000600020005000000000001000100010008000200060001000400000000000100060001000900010008000100070001000500000000000100050001000700010003000000000001000100010009000100070001000400000000000100040001000900010008000100070001,
+  0x10001000400010005000100030000000100010000000100050001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_9_1 : Refuted' (freeClauses aP aQ aB [[zone2_9.1]] zone2_9.2 (newAt 1)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .ofNat 0xfffffffffe0000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xffffffffffffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]],
+  [[.ofNat 0x10000000000000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffffffffffffff00000000010000000000]],
+  [[.ofNat 0xfffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffffffffffffff000000000000000000000000000000]],
+  [[.ofNat 0xffffffffffffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]]],
+  [
+  0x7000100060002000500000001000100030001000400010008000100060001000400000001000100000001000100010002000000000001000200010002000000000001000400010002000000000001000600010002000000000001000300010008000100070001000400000009000100010001000800010002000100000001,
+  0x4000100080001000600010004000000010001000000010002000100020000000000010004000100020000000000010005000100070001000300000000000100030001000800010007000100040000000900010001000100050001000000010004000100070002000500020004000000010001000100010004000100080002,
+  0x10001000400010007000100050001000400000001000100000001000100010004000100020001000400000003000100040001000800010007000100060001000500000001000100000001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_9_2 : Refuted' (freeClauses aP aQ aB [[zone2_9.1]] zone2_9.2 (newAt 2)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .ofNat 0xfffffffffe0000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffeffffffffffffffffffffffffffffff, .negSucc 0xfffffffffffffffffffffffffffffefffffffffeffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000100000000030000000001], [.ofNat 0x100000000000000000000fffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000100000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xffffffffff000000000100000000010000000000], [.negSucc 0xffffffffff000000000100000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000ffffffffff00000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffffffffffffffffffffffff], [.negSucc 0xffffffffff000000000100000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffffffffffffffffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000020000000000], [.ofNat 0xfffffffffffffffffffffffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]],
+  [[.ofNat 0xffffffffff00000000000000000000ffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000ffffffffffffffffffff0000000000]]],
+  [
+  0x5000100020000000000010004000100070001000300000000000100060001000900020008000100070002000500000000000100030001000200000007000100010001000000010001000100040001000200010004000000020001000400010008000100070001000600010005000000010001000800010003000100000001,
+  0x3000100020001000500000003000100040001000600010003000000010001000000010004000100080001000300000001000100020001000400010002000000010001000700010000000100040001000700020005000100040000000100010001000100040001000800010007000100060002000500000001000100000001,
+  0x1000100040001000500010003000000010001000000010001000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem free2_9_3 : Refuted' (freeClauses aP aQ aB [[zone2_9.1]] zone2_9.2 (newAt 3)) :=
+  ⟨[], [
+  [[.ofNat 0xfffffffffeffffffffffffffffffff, .ofNat 0xfffffffffe0000000000, .negSucc 0xfffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffcfffffffffe]],
+  [[.ofNat 0x10000000000000000000000000000000000000000, .ofNat 0x100000000000000000000000000000000000000000000000000, .negSucc 0xfffffffffffffffffffefffffffffeffffffffff, .negSucc 0xfffffffffffffffffffeffffffffffffffffffffffffffffff]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0xffffffffff000000000000000000020000000001], [.ofNat 0xfffffffffffffffffffffffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xfffffffffeffffffffff00000000010000000000], [.negSucc 0x10000000000000000000000000000020000000001], [.ofNat 0xffffffffffffffffffffffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0xffffffffff000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000010000000000]],
+  [[.ofNat 0xffffffffff000000000000000000010000000000], [.negSucc 0x10000000000000000000000000000010000000001], [.ofNat 0xfffffffffffffffffffeffffffffffffffffffffffffffffff], [.negSucc 0x100000000000000000000000000000000000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0xffffffffff000000000000000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffefffffffffeffffffffffffffffffff], [.negSucc 0x10000000000000000000000000000010000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0xffffffffffffffffffff0000000000ffffffffff0000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xfffffffffeffffffffff00000000010000000000], [.ofNat 0xfffffffffffffffffffefffffffffffffffffffeffffffffff], [.negSucc 0x100000000000000000000000000000100000000000000000000]],
+  [[.ofNat 0xfffffffffeffffffffff0000000000ffffffffff], [.negSucc 0xffffffffffffffffffff00000000010000000000], [.ofNat 0xffffffffffffffffffff0000000000fffffffffeffffffffff], [.negSucc 0x1000000000000000000000000000000ffffffffff0000000000]]],
+  [
+  0x8000100070002000500000006000100050001000100010000000100020001000200000000000100040001000200000000000100010001000800010006000100040000000000010005000100080001000600010004000000050001000100010002000100040001000600010005000100040000000100010002000100000001,
+  0x7000100050001000400000001000100000001000200010002000000000001000400010002000000000001000100010008000100060001000400000000000100060001000900020008000100070001000500000000000100050001000900010007000100040000000000010001000100020000000000010004000100090001,
+  0x1000100040001],
+  by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem ok2_9 : ZoneOK zone2_9 :=
+  ⟨by decide +kernel, bad2_9, four free2_9_0 free2_9_1 free2_9_2 free2_9_3⟩
+
+end Jam

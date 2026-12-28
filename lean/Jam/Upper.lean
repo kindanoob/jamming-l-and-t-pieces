@@ -18,7 +18,7 @@ theorem good_layout {p q b : Form} {zone : List Clause} {L : List (Place Form)} 
   refine ⟨h1, h2, ?_⟩
   rintro ⟨r, x, y⟩ hr4 hf
   have e : evPlace [1, s, t, x, y, h] (at0 r) = (r, x, y) := by simp [evPlace, at0, ev]
-  have := free_sound (hr r hr4) [s, t, x, y, h] (hz x y) (by rw [hp, hq, hb, e]; exact hf)
+  have := free_sound [s, t, x, y, h] ((hr r hr4).sound _) (hz x y) (by rw [hp, hq, hb, e]; exact hf)
   rw [hp, hq, hb, e, hM] at this
   exact this
 

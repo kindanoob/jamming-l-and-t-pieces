@@ -36,15 +36,14 @@ theorem pair_holds {vs : List Int} {p q b : Form} : ∀ (L before : List (Place 
     · refine pair_holds rest (before ++ [P]) ?_ c hc
       rw [List.append_assoc]; exact h
 
-theorem NoJam.sound {p q b : Form} {region : List Clause} {L pts : List (Place Form)}
-    (h : NoJam p q b region L pts) (vs : List Int)
+/-- For a jam, all the clauses hold. -/
+theorem jam_holds {p q b : Form} {region : List Clause} {L pts : List (Place Form)}
+    (hp : pts.all (fun Q => Nat.blt Q.1 4) = true) (vs : List Int)
     (hr : ∀ c ∈ region, Holds (1 :: vs) c)
     (hg : Good (ev (1 :: vs) p) (ev (1 :: vs) q) (ev (1 :: vs) b) (L.map (evPlace (1 :: vs)))) :
-    False := by
+    ∀ c ∈ jamClauses p q b region L pts, Holds (1 :: vs) c := by
   obtain ⟨h1, h2, h3⟩ := hg
-  obtain ⟨hp, h⟩ := h
   rw [List.all_eq_true] at hp
-  refine h.sound vs ?_
   intro c hc
   unfold jamClauses at hc
   rcases List.mem_append.1 hc with hc | hc
@@ -59,6 +58,12 @@ theorem NoJam.sound {p q b : Form} {region : List Clause} {L pts : List (Place F
     obtain ⟨P, hP, hh⟩ := h3 (evPlace (1 :: vs) Q) (Nat.le_of_ble_eq_true (hp Q hQ)) hf
     obtain ⟨P', hP', rfl⟩ := List.mem_map.1 hP
     exact ⟨P', hP', hh⟩
+
+theorem NoJam.sound {p q b : Form} {region : List Clause} {L pts : List (Place Form)}
+    (h : NoJam p q b region L pts) (vs : List Int)
+    (hr : ∀ c ∈ region, Holds (1 :: vs) c)
+    (hg : Good (ev (1 :: vs) p) (ev (1 :: vs) q) (ev (1 :: vs) b) (L.map (evPlace (1 :: vs)))) :
+    False := h.2.sound vs (jam_holds h.1 vs hr hg)
 
 theorem hits_symm {p q b : Int} {P Q : Place Int} (h : Hits p q b P Q) : Hits p q b Q P := by
   obtain ⟨c, hc, d, hd, h⟩ := h

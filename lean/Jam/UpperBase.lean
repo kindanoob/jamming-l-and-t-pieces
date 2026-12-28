@@ -10,13 +10,13 @@ def freeClauses (p q b : Form) (zone : List Clause) (L : List (Place Form)) (Q :
   zone ++ [[fitsForms p q b Q]] ++ L.flatMap fun P => missClauses p q b P Q
 
 theorem free_sound {p q b : Form} {zone : List Clause} {L : List (Place Form)} {Q : Place Form}
-    (h : Refuted (freeClauses p q b zone L Q)) (vs : List Int)
+    (vs : List Int) (h : (∀ c ∈ freeClauses p q b zone L Q, Holds (1 :: vs) c) → False)
     (hz : ∀ c ∈ zone, Holds (1 :: vs) c)
     (hf : Fits (ev (1 :: vs) p) (ev (1 :: vs) q) (ev (1 :: vs) b) (evPlace (1 :: vs) Q)) :
     ∃ P ∈ L.map (evPlace (1 :: vs)),
       Hits (ev (1 :: vs) p) (ev (1 :: vs) q) (ev (1 :: vs) b) P (evPlace (1 :: vs) Q) := by
   refine Classical.byContradiction fun hn => ?_
-  refine h.sound vs ?_
+  refine h ?_
   intro c hc
   unfold freeClauses at hc
   rcases List.mem_append.1 hc with hc | hc
