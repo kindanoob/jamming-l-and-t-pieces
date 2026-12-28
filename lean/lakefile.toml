@@ -1,0 +1,5 @@
+name = "Jamming"
+defaultTargets = ["Jam"]
+
+[[lean_lib]]
+name = "Jam"
