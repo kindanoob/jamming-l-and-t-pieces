@@ -1,5 +1,7 @@
 # How few L or T pieces jam a square board?
 
+[![DOI](https://zenodo.org/badge/github/1515722657.svg)](https://doi.org/10.5281/zenodo.25730665)
+
 Put copies of one piece on a square board until no further copy fits. How few copies can be enough?
 
 ![An L piece where 3 copies are needed, a T piece where 3 are needed, and a T piece with a longer stem where 2 are enough](example.svg)
