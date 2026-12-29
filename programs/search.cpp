@@ -1,4 +1,4 @@
-// exact clumsy packing number, own program: jam g a b  (g=L,M(flips),T)
+// exact clumsy packing number, own program, compared with the formula: search g N  (g=L,M(flips),T; all a,b up to N)
 #include <bits/stdc++.h>
 using namespace std; typedef vector<uint64_t> B;
 int run(char g,int a,int b){
@@ -34,6 +34,7 @@ int run(char g,int a,int b){
 int f(char g,int a,int b){
  if(g!='T'){int r=2+(b>a+1)+(b>2*a+2);if(g=='L'&&a==1&&(b==3||b==5))r--;return r;}
  bool D=(2*a<=3*b+1&&b<=2*a+1)||(3*a+1<=b&&b<=4*a+1);return D?2:(a>2*b+1||b>6*a+2)?4:3;}
-int main(int c,char**v){char g=v[1][0];int N=atoi(v[2]);int ok=0,bad=0;
+int main(int c,char**v){if(c!=3||strlen(v[1])!=1||!strchr("LMT",v[1][0])){fprintf(stderr,"usage: search g N   (g = L, M or T; M is an L piece that may be flipped)\n");return 1;}
+ char g=v[1][0];int N=atoi(v[2]);int ok=0,bad=0;
  for(int m=1;m<=N;m++){for(int a=1;a<=m;a++)for(int s=0;s<(g=='T'&&a<m?2:1);s++){int A=s?m:a,Bb=s?a:m;int r=run(g,A,Bb);if(r==f(g,A,Bb))ok++;else{bad++;printf("BAD %c a=%d b=%d true %d formula %d\n",g,A,Bb,r,f(g,A,Bb));}fflush(stdout);}
  printf("%c up to %d: ok %d bad %d\n",g,m,ok,bad);fflush(stdout);}}

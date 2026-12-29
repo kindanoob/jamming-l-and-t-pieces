@@ -83,15 +83,17 @@ Now the bar has p cells on the left and q cells on the right of the cell with th
 
 The last sentence holds because a reflection of the board turns every jam into a jam of the piece with exchanged arms.
 
-**The stated number is enough.** The file `arms_layouts.json` lists 76 zones. A zone is a set of sizes given by linear inequalities, for example "b ≤ 2p + 1 and b ≥ q". Each zone has a layout whose positions are linear in p, q and b. Section 1 holds for these pieces too, so "this layout jams the board everywhere in this zone" is again a statement about linear inequalities. Two things are shown with trees as in Section 3: every zone does what it says, and every size lies in a zone with the right number of copies.
+**The stated number is enough.** The file `arms_layouts.json` lists 76 zones. A zone is a set of sizes given by linear inequalities, for example "b ≤ 2p + 1 and b ≥ q". Each zone has a layout whose positions are linear in p, q and b. Section 1 holds for these pieces too, so "this layout jams the board everywhere in this zone" is again a statement about linear inequalities. Two things are shown with trees as in Section 3: every zone does what it says, and every size lies in a zone with the right number of copies. In three of these trees a node may also split into the two cases f < 0 and f ≥ 0, for a linear expression f.
 
 **Fewer are not enough.** This works as in Section 3, now with p, q and b as unknown numbers. Two steps make it shorter:
 
 - *Turning the board.* If the board is turned by a quarter turn, a jam stays a jam and every orientation goes up by 1 (3 becomes 0). For up to three copies this leaves the orientations 0; 00, 01, 02; 000, 001, 002, 003 and 012.
-- *Sorting.* Copies with the same orientation may be listed by increasing column.
+- *Sorting.* Copies with the same orientation may be listed so that their columns never decrease.
 
 So there are 9 cases. Their trees have about 289,000 nodes together. Lean needs less memory if long trees are cut into parts, so the certificates consist of up to 169 smaller pieces for each case.
 
 ## 5. If flipping is allowed
 
-Computations suggest one difference: the two exceptions for L pieces disappear, so the number is 2 + [b ≥ a + 2] + [b ≥ 2a + 3]. The solvers z3 and cvc5 confirm for all sizes that fewer copies are not enough, and z3 confirms the layouts (`programs/lb.py M ...`, `programs/ub.py`, `programs/second_solver.py`). This is not proved in Lean. T pieces look the same after a flip, so nothing changes for them.
+For L pieces and for T pieces with equal arms, computations suggest one difference: the two exceptions for L pieces disappear, so the number is 2 + [b ≥ a + 2] + [b ≥ 2a + 3]. The solvers z3 and cvc5 confirm for all sizes that fewer copies are not enough, and z3 confirms the layouts (`programs/lb.py M ...`, `programs/ub.py`, `programs/second_solver.py`). This is not proved in Lean. T pieces with equal arms look the same after a flip, so nothing changes for them.
+
+For 0 < p < q, flipping changes the number for some sizes, in both directions: for (p, q, b) = (1, 2, 3) it goes from 2 to 3, and for (2, 10, 3) from 4 to 3. This was found by trying everything on these boards. We have no formula for this case.

@@ -30,7 +30,7 @@ This takes about 8 minutes on 4 cores. Some files need several GB of memory; wit
 | `Jam/MainL.lean`, `Jam/MainT.lean` | the two theorems |
 | `Jam/Cert/` | the trees, as lists of large numbers, written by a program |
 
-The files in `Jam/Cert/` do not have to be trusted or read. If a number in them were wrong, Lean would reject the proof.
+The files in `Jam/Cert/` do not have to be trusted or read. Lean accepts the proof only if every tree is valid, so a mistake in these files cannot make a false statement pass.
 
 For arms of different lengths:
 
