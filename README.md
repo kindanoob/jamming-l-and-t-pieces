@@ -70,7 +70,7 @@ This work was developed under my direction with extensive assistance from Claude
 - **A review of version 1.1:** Claude, in a separate session, reviewed the whole repository. Version 1.1.1 corrects the mistakes it found in the texts and in one search program; the three tables did not change.
 - **Me:** I set the goal of finding open questions with exact answers, had Codex search for them, and had Claude check what Codex found.
 
-I reviewed the formal problem statement, the code and the text, and I take full responsibility for this repository. The three tables above are checked mechanically: `lake build` checks the Lean proof of all of them for every size, and `check.py` and `check_arms.py` test the layouts and search small boards completely. These programs do not check the wording of the texts or whether the answer is new.
+I read the formal problem statement and the written proof, ran `check.py` and `check_arms.py` and looked through the code. I did not verify every step of the proof myself. I take full responsibility for this repository. The three tables above are checked mechanically: `lake build` checks the Lean proof of all of them for every size, and `check.py` and `check_arms.py` test the layouts and search small boards completely. These programs do not check the wording of the texts or whether the answer is new.
 
 ## Related work
 
